@@ -1,17 +1,15 @@
 class Solution {
     public int[] pivotArray(int[] nums, int pivot) {
-        ArrayList<Integer> less = new ArrayList<>();
-        ArrayList<Integer> equal = new ArrayList<>();
-        ArrayList<Integer> greater = new ArrayList<>();
-        for(int i = 0; i < nums.length; i++){
-            if(nums[i] < pivot) less.add(nums[i]);
-            else if(nums[i] > pivot) greater.add(nums[i]);
-            else equal.add(nums[i]);
+        int[] ans = new int[nums.length];
+        int left = 0, right = nums.length - 1;
+        int i = 0, j = nums.length - 1;
+        while (i < nums.length) {
+            if (nums[i] < pivot) ans[left++] = nums[i];
+            if (nums[j] > pivot) ans[right--] = nums[j];
+            i++;
+            j--;
         }
-        List<Integer> result = new ArrayList<>();
-        result.addAll(less);
-        result.addAll(equal);
-        result.addAll(greater);
-        return result.stream().mapToInt(Integer::intValue).toArray();
+        while (left <= right) ans[left++] = pivot;
+        return ans;
     }
 }
